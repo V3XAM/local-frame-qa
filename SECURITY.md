@@ -1,0 +1,2 @@
+# Security policy
+Please avoid posting exploit details or confidential inputs in public issues. Once the repository is public, contact its maintainer privately using GitHub private vulnerability reporting if enabled. Include a minimal synthetic example, affected version, and reproduction steps. The initial release is experimental and accepts no promise of support for every browser or untrusted image.

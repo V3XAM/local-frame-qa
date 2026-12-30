@@ -1,0 +1,21 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {spawnSync}=require('node:child_process');
+const vm=require('node:vm');
+test('the offline distribution is reproducible and references existing unique DOM controls',()=>{
+  const build=()=>{const r=spawnSync(process.execPath,['build.cjs'],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);return fs.readFileSync('dist/Local-Frame-QA.html','utf8');};
+  const s=build();assert.equal(s,build());
+  assert.match(s,/^<!doctype html>/i);
+  assert.match(s,/connect-src 'none'/);
+  assert.match(s,/default-src 'none'/);
+  assert.equal(/<(?:script|link)\b[^>]+(?:src|href)\s*=/i.test(s),false);
+  assert.equal(/https?:\/\//i.test(s),false);
+  const ids=[...s.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  const js=fs.readFileSync('src/app.js','utf8');
+  for(const [,id] of js.matchAll(/\$\('([^']+)'\)/g))assert.ok(ids.includes(id),id+' missing');
+  const scripts=[...s.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length,2);
+  for(const [,code] of scripts)new vm.Script(code);
+});

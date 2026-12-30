@@ -1,0 +1,1 @@
+{"name":"local-frame-qa","version":"0.1.0","private":true,"description":"Offline raster asset pair auditing","license":"MIT","scripts":{"build":"node build.cjs","test":"node --test test/*.test.cjs"},"engines":{"node":">=20"}}

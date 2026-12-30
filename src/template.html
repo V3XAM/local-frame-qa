@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Local Frame QA</title>
+<style>/*STYLE*/</style>
+</head><body>
+<header><div class="brand">LOCAL / FRAME QA <span>v0.1.0</span></div><h1>Compare assets.<br>Keep them private.</h1><p>Inspect original and revised raster images locally, before integrating them in a game or visual project.</p><div class="tag">OFFLINE • NO ACCOUNT • NO UPLOAD</div></header>
+<main>
+<section class="panel"><h2>1. Choose image sets</h2><p>Pairs are matched by filename without the extension, regardless of case. PNG, JPEG, WebP, BMP.</p>
+<div class="inputs"><label>Reference images<input id="reference" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp" multiple></label><label>Candidate images<input id="candidate" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp" multiple></label></div>
+<label>Edge proximity tolerance at analysis resolution <select id="tol"><option>1</option><option selected>2</option><option>3</option><option>4</option></select> pixels (Manhattan distance)</label>
+<div class="actions"><button id="run" class="primary">Run audit</button><button id="demo">Try synthetic demo</button><button id="cancel" disabled>Cancel</button></div><p id="progress" role="status" aria-live="polite">Ready.</p></section>
+<section class="panel"><h2>2. Review results</h2><p>OK is only a heuristic. REVIEW means manual inspection is recommended. FAIL means the pair cannot be accepted by these checks. This tool cannot validate collision meshes, occlusion masks or gameplay.</p>
+<div class="scroll"><table><thead><tr><th>Frame</th><th>Status</th><th>Reference</th><th>Candidate</th><th>Recall %</th><th>Precision %</th><th>Finding</th><th>Preview</th></tr></thead><tbody id="results"></tbody></table></div>
+<div id="preview" class="images" aria-label="Selected image pair"></div>
+<div class="actions"><button id="json" disabled>Download JSON</button><button id="csv" disabled>Download CSV</button></div></section>
+</main><footer>Local Frame QA • Experimental quality-assurance tool. Images stay on this device.</footer>
+<script>/*CORE*/</script><script>/*APP*/</script></body></html>

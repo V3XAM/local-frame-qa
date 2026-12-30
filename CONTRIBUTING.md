@@ -1,0 +1,2 @@
+# Contributing
+Describe the problem, operating system/browser, expected behavior, and reproducible steps. Include only synthetic or redistribution-authorized images, never private files, credentials, or personal information. For logic changes add a focused test, rebuild the HTML, and run all checks. Keep dependencies at zero unless a change is discussed and justified. Pull requests should disclose whether physical-device tests actually ran.
